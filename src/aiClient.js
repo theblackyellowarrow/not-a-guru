@@ -1,7 +1,7 @@
 import { parseAIResponse } from './chatRuntime.js';
+import { MODEL_NAME, PROXY_URL } from './config.js';
 
-export const OPENAI_MODEL = import.meta.env.VITE_OPENAI_MODEL || 'gpt-4.1-mini';
-export const PROXY_URL = import.meta.env.VITE_OPENAI_PROXY_URL || '/api/openai';
+export const OPENAI_MODEL = MODEL_NAME;
 const DEFAULT_TIMEOUT_MS = 25000;
 
 export async function callAI(payload, { stream = false, signal } = {}) {
@@ -77,28 +77,41 @@ export async function* streamAITokens(payload, options = {}) {
   }
 }
 
-function parseStreamLine(line) {
+export function parseStreamLine(line) {
   if (line.startsWith('data:')) {
     const payload = line.slice(5).trim();
     if (payload === '[DONE]') return null;
     try {
-      const parsed = JSON.parse(payload);
-      const delta = parsed?.choices?.[0]?.delta?.content
-        || parsed?.delta?.text
-        || parsed?.text
-        || '';
-      return delta || null;
+      return extractStreamDelta(JSON.parse(payload));
     } catch {
       return null;
     }
   }
 
   try {
-    const parsed = JSON.parse(line);
-    return parsed?.text || parsed?.delta?.text || null;
+    return extractStreamDelta(JSON.parse(line));
   } catch {
     return null;
   }
+}
+
+function extractStreamDelta(parsed) {
+  if (!parsed || typeof parsed !== 'object') return null;
+
+  // OpenAI Responses API streaming: {"type":"response.output_text.delta","delta":"text"}
+  if (parsed.type === 'response.output_text.delta' && typeof parsed.delta === 'string') {
+    return parsed.delta;
+  }
+
+  // OpenAI Chat Completions streaming: {"choices":[{"delta":{"content":"text"}}]}
+  if (typeof parsed.choices?.[0]?.delta?.content === 'string') {
+    return parsed.choices[0].delta.content;
+  }
+
+  if (typeof parsed.delta?.text === 'string') return parsed.delta.text;
+  if (typeof parsed.text === 'string') return parsed.text;
+
+  return null;
 }
 
 function extractErrorMessage(errorText) {

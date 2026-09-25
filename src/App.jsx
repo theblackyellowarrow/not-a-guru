@@ -201,6 +201,7 @@ export default function App() {
         onToggleHistory={() => setIsHistoryPanelOpen((prev) => !prev)}
         onSelectThread={selectThread}
         onParseFile={handleParseFile}
+        isParsing={isParsing}
         onSendMessage={handleSendMessage}
         onQuickReply={handleQuickReply}
         onReviseFrom={handleReviseFrom}
@@ -210,6 +211,11 @@ export default function App() {
         onUseTool={handleUseTool}
         isHistoryPanelOpen={isHistoryPanelOpen}
         setIsHistoryPanelOpen={setIsHistoryPanelOpen}
+      />
+      <HelpModal
+        isOpen={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        onClearData={resetToOnboarding}
       />
       <FirstRunTour
         isOpen={isTourOpen}

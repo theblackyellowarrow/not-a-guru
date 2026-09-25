@@ -8,7 +8,6 @@ import QuickReplies from './QuickReplies';
 import Toolbelt from './Toolbelt';
 import CertificateCard from './CertificateCard';
 import GeometricBackdrop from './GeometricBackdrop';
-import HelpModal from './HelpModal';
 import HistoryPanel from './HistoryPanel';
 import { FLOW_LABELS } from '../storage';
 import { MODEL_NAME } from '../config';
@@ -109,6 +108,7 @@ export default function ChatWorkspace({
   onToggleHistory,
   onSelectThread,
   onParseFile,
+  isParsing,
   onSendMessage,
   onQuickReply,
   onReviseFrom,
@@ -137,7 +137,6 @@ export default function ChatWorkspace({
   );
 
   const isBusy = runner.isBusy;
-  const isParsing = false;
 
   // Scroll to bottom when new messages arrive.
   const messageCount = currentThread?.messages?.length || 0;
@@ -195,7 +194,6 @@ export default function ChatWorkspace({
       className={`view-enter bg-[#090909] text-white flex h-screen antialiased overflow-hidden ${isEmbed ? 'embed-shell' : ''}`}
     >
       <GeometricBackdrop />
-      <HelpModal isOpen={false} onClose={() => {}} />
       {!isEmbed && (
         <HistoryPanel
           threads={threads}

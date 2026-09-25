@@ -398,6 +398,15 @@ export function createToolPayload(toolType, thread) {
   };
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function generateCertificateHtml({ title, username, date, scores, rank, average }) {
   const groups = {};
   scores.forEach((score) => {
@@ -413,22 +422,22 @@ export function generateCertificateHtml({ title, username, date, scores, rank, a
           (score) => `
           <tr>
             <td>
-              <div class="stage">${score.stage}</div>
-              <div class="confidence">${score.confidence}</div>
+              <div class="stage">${escapeHtml(score.stage)}</div>
+              <div class="confidence">${escapeHtml(score.confidence)}</div>
             </td>
-            <td class="score"><strong>${score.score}</strong> <span class="of">/ 100</span></td>
+            <td class="score"><strong>${escapeHtml(score.score)}</strong> <span class="of">/ 100</span></td>
             <td>
-              <div class="rationale">${score.rationale || ''}</div>
-              ${score.strengths.length ? `<div class="tag-row"><span class="tag tag-cyan">Strengths</span><span class="tag-body">${score.strengths.join(' · ')}</span></div>` : ''}
-              ${score.weaknesses.length ? `<div class="tag-row"><span class="tag tag-fuchsia">Weaknesses</span><span class="tag-body">${score.weaknesses.join(' · ')}</span></div>` : ''}
-              ${score.suggestedImprovement ? `<div class="improve">Next move: ${score.suggestedImprovement}</div>` : ''}
+              <div class="rationale">${escapeHtml(score.rationale)}</div>
+              ${score.strengths.length ? `<div class="tag-row"><span class="tag tag-cyan">Strengths</span><span class="tag-body">${escapeHtml(score.strengths.join(' · '))}</span></div>` : ''}
+              ${score.weaknesses.length ? `<div class="tag-row"><span class="tag tag-fuchsia">Weaknesses</span><span class="tag-body">${escapeHtml(score.weaknesses.join(' · '))}</span></div>` : ''}
+              ${score.suggestedImprovement ? `<div class="improve">Next move: ${escapeHtml(score.suggestedImprovement)}</div>` : ''}
             </td>
           </tr>`
         )
         .join('');
       return `
         <section class="flow">
-          <h2>${flowHeading}</h2>
+          <h2>${escapeHtml(flowHeading)}</h2>
           <table>
             <thead>
               <tr><th>Stage</th><th>Score</th><th>Critique</th></tr>
@@ -446,7 +455,7 @@ export function generateCertificateHtml({ title, username, date, scores, rank, a
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} — dotai Design Ninja Certificate</title>
+  <title>${escapeHtml(title)} — dotai Design Ninja Certificate</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap');
     body { margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; background: #090909; color: #F7F5F0; }
@@ -488,17 +497,17 @@ export function generateCertificateHtml({ title, username, date, scores, rank, a
       <div>
         <div class="brand">dotai · Not a Guru</div>
         <h1>Design Ninja Certificate</h1>
-        <div style="margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C8C5BF; text-transform: uppercase; letter-spacing: 0.16em;">Prepared for ${username || 'Unnamed'}</div>
+        <div style="margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C8C5BF; text-transform: uppercase; letter-spacing: 0.16em;">Prepared for ${escapeHtml(username || 'Unnamed')}</div>
       </div>
       <div class="rank-stamp">
         <div class="label">Rank</div>
-        <div class="value">${rank || 'Unranked'}</div>
-        <div class="avg">Average ${avgDisplay} / 100</div>
+        <div class="value">${escapeHtml(rank || 'Unranked')}</div>
+        <div class="avg">Average ${escapeHtml(avgDisplay)} / 100</div>
       </div>
     </div>
     <div class="meta">
-      <div><strong>Practitioner:</strong> ${username || 'Unnamed'}</div>
-      <div><strong>Date:</strong> ${date}</div>
+      <div><strong>Practitioner:</strong> ${escapeHtml(username || 'Unnamed')}</div>
+      <div><strong>Date:</strong> ${escapeHtml(date)}</div>
       <div><strong>Sessions scored:</strong> ${scores.length} stages across ${Object.keys(groups).length} flow(s)</div>
       <div><strong>Issued by:</strong> dotai · Not a Guru</div>
     </div>

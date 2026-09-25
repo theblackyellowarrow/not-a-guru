@@ -116,6 +116,9 @@ export default function useThreadRunner({
             streamed += token;
             appendMessage({ text: streamed });
           }
+          if (!streamed.trim()) {
+            throw new Error('Streaming produced no content.');
+          }
           appendMessage({ phase: 'ready' });
         } catch (streamError) {
           // Streaming not supported or failed — fall back to one-shot JSON.
