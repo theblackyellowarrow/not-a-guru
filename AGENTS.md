@@ -6,7 +6,7 @@ This is a Vite + React prototype extracted from a single-file app.
 
 ## Working rules
 
-- Preserve the dark, sharp UI language.
+- Preserve the ink-on-paper, editorial UI language.
 - Keep British English in user-facing copy.
 - Avoid adding corporate UX filler.
 - Treat the critique structure and flow logic as core behaviour.
@@ -51,20 +51,20 @@ The SPA uses hash routes. Chat sessions are reflected in the URL as `#/chat/{thr
 
 ## Design system
 
-The authoritative product design guide is `dotaitooldesign.md` in this repo. Key rules for this codebase:
+The authoritative product design guide is `design/newdotaidesign.md` in this repo. Key rules for this codebase:
 
-- **Cyan (`#00F1DE`) carries the product field.** Use it for primary structure, navigation states, open panels, progress tracks and the dominant body of vector forms.
-- **Fuchsia (`#FF00A8`) is the accent of intervention.** Use it only for the exact point of action: primary action, current focus, live annotation, decisive state, and the visual peak of an animation. Keep it to ~2–6 % of a normal screen.
-- **Cyan and fuchsia meet in gradients and line transitions**, but they do not perform the same interface role.
-- **Not a Guru vector signature:** a cyan `Split` line with fuchsia `Pulse` moments — splitting marginal lines for diverging positions, pulse marks for claims, doubts or interventions.
-- **Typography:** IBM Plex Sans for UI text, IBM Plex Mono for labels/metadata/code, Source Serif 4 for long reading.
-- **Shape language:** hard-edged or lightly clipped panels (radius 0–4 px), 1 px default rules, 2 px cyan active rules, minimal shadows. Fuchsia is reserved for the focus ring and intervention moments.
-- **Magic UI / GenUAI components** may be copied in, but they must be renamed semantically, tokenised to the cyan-fuchsia hierarchy, made accessible and given reduced-motion behaviour.
+- **Ink (`#191919`) carries the interface.** Use it for headlines, body text and primary actions (solid ink buttons with white text).
+- **Functional teal (`#007D74`) is the recurring accent.** Use it for current location, focus, readable links and progress states.
+- **Decorative teal (`#00F2DE`) is for non-essential graphic accents only**, never small text on paper.
+- **Surfaces:** Paper (`#FCFCFB`) for the page, White (`#FFFFFF`) for inputs and reading surfaces, Relief (`#E3E3E0`) for artwork fields. Fuchsia, gold and legacy cyan are retired.
+- **Typography:** Instrument Sans (regular and semibold) as a single family with a system fallback.
+- **Shape language:** square artwork edges, 4 px radius for controls, visible borders, 2 px teal focus outline with 3 px offset. Keep the small dot (`favicon.svg`) distinct from the full stacked wordmark (`logo.svg`).
+- **Magic UI / GenUAI components** may be copied in, but they must be renamed semantically, tokenised to the ink-and-teal hierarchy, made accessible and given reduced-motion behaviour.
 
 ## Design references
 
 - **Magic UI** — https://github.com/magicuidesign/magicui / https://magicui.design/docs  
-  A copy-paste UI library for design engineers: animated React components and effects built with TypeScript, Tailwind CSS, and Framer Motion. Useful for adding polished, motion-rich UI elements while keeping the dark, sharp Not a Guru aesthetic.
+  A copy-paste UI library for design engineers: animated React components and effects built with TypeScript, Tailwind CSS, and Framer Motion. Useful for adding polished, motion-rich UI elements while keeping the ink-on-paper Not a Guru aesthetic.
 
 - **GenUAI** — https://github.com/xKevIsDev/GenUAI  
   An open-source AI-to-UI generation app (forked from llamacoder) that generates small apps from one prompt. Built with Next.js, Tailwind, Sandpack, and component libraries including Shadcn, Aceternity, MagicUI, and SyntaxUI. Useful as a reference for prompt-driven component generation and sandbox previews.

@@ -75,8 +75,7 @@ export default function Onboarding({
     triageInFlightRef.current = true;
 
     try {
-      const history = [...chatLog, userMessage];
-      const payload = createTriagePayload(history, [{ text: userText }]);
+      const payload = createTriagePayload(chatLog, [{ text: userText }]);
       const response = await callAI(payload);
       const finalText = await parseAIResponse(response, { label: 'triage reply' });
 
@@ -114,7 +113,7 @@ export default function Onboarding({
   const chatDisabled = triageLoading || Boolean(triageRoute);
 
   return (
-    <div className="view-enter bg-[#090909] text-white min-h-screen antialiased overflow-y-auto">
+    <div className="view-enter bg-[#FCFCFB] text-[#191919] min-h-screen antialiased overflow-y-auto">
       <GeometricBackdrop />
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:py-12">
         {/* Hero: logo + name + tagline, independent of the columns below */}
@@ -127,19 +126,19 @@ export default function Onboarding({
             willChange: 'transform',
           }}
         >
-          <div className="relative inline-flex items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full border-[3px] border-[#FF00A8] mb-6 bg-[#090909]">
-            <span aria-hidden="true" className="absolute inset-1 rounded-full border border-[#FF00A8]/40" />
+          <div className="relative inline-flex items-center justify-center w-32 h-32 md:w-40 md:h-40 rounded-full border-[3px] border-[#007D74] mb-6 bg-[#FCFCFB]">
+            <span aria-hidden="true" className="absolute inset-1 rounded-full border border-[#007D74]/40" />
             <img
-              src="/brand/dotai-logo-mark.png"
+              src="/logo.svg"
               alt="dotai"
-              className="relative h-14 w-auto md:h-16 opacity-95"
+              className="relative h-14 w-auto md:h-16"
               loading="eager"
             />
           </div>
-          <h1 className="text-4xl md:text-5xl font-semibold text-white uppercase font-mono tracking-[0.18em]">
+          <h1 className="text-4xl md:text-5xl font-semibold text-[#191919] uppercase font-mono tracking-[0.18em]">
             Not a Guru
           </h1>
-          <p className="mt-3 text-[#00F1DE] text-base md:text-lg font-medium tracking-wide">
+          <p className="mt-3 text-[#007D74] text-base md:text-lg font-medium tracking-wide">
             Your Design Process Mentor
           </p>
         </header>
@@ -148,12 +147,12 @@ export default function Onboarding({
           {/* Left: free conversational triage with NG */}
           <VectorPanel variant="cyan" className="flex flex-col">
             <div className="flex items-center justify-between pb-3">
-              <div className="flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.15em] text-[#00F1DE]">
+              <div className="flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.15em] text-[#007D74]">
                 <MessageSquare size={16} /> Chat with NG
               </div>
               <button
                 onClick={onOpenHelp}
-                className="text-[#6B6965] hover:text-white transition-colors"
+                className="text-[#525250] hover:text-[#191919] transition-colors"
                 aria-label="Open help"
               >
                 <HelpCircle size={18} />
@@ -164,19 +163,19 @@ export default function Onboarding({
               {chatLog.map((entry) =>
                 entry.type === 'guru' ? (
                   <div key={entry.id} className="flex items-start gap-3 message-rise">
-                    <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center border border-[#6B6965] bg-[#090909]">
-                      <MessageSquare size={16} className="text-white" />
+                    <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center border border-[#525250] bg-[#FCFCFB]">
+                      <MessageSquare size={16} className="text-[#191919]" />
                     </div>
-                    <div className="flex-1 border border-[#2a2a2a] bg-[#0f0f0f] p-3 text-sm text-white whitespace-pre-wrap leading-relaxed">
+                    <div className="flex-1 border border-[#C8C8C4] bg-[#FFFFFF] p-3 text-sm text-[#191919] whitespace-pre-wrap leading-relaxed">
                       {entry.text}
                     </div>
                   </div>
                 ) : (
                   <div key={entry.id} className="flex items-start gap-3 flex-row-reverse message-rise">
-                    <div className="flex-shrink-0 w-7 h-7 flex items-center justify-center border border-[#00F1DE] bg-[#090909]">
-                      <span className="text-[#00F1DE] text-[10px] font-mono">YOU</span>
+                    <div className="flex-shrink-0 w-7 h-7 flex items-center justify-center border border-[#007D74] bg-[#FCFCFB]">
+                      <span className="text-[#007D74] text-[10px] font-mono">YOU</span>
                     </div>
-                    <div className="flex-1 border-r-2 border-[#00F1DE] bg-[#090909] p-3 text-sm text-white text-right whitespace-pre-wrap leading-relaxed">
+                    <div className="flex-1 border-r-2 border-[#007D74] bg-[#FCFCFB] p-3 text-sm text-[#191919] text-right whitespace-pre-wrap leading-relaxed">
                       {entry.text}
                     </div>
                   </div>
@@ -184,22 +183,22 @@ export default function Onboarding({
               )}
             </div>
 
-            <div className="pt-3 mt-3 border-t border-[#2a2a2a]">
+            <div className="pt-3 mt-3 border-t border-[#C8C8C4]">
               {triageRoute ? (
-                <div className="flex items-start gap-3 text-[#00F1DE]">
+                <div className="flex items-start gap-3 text-[#007D74]">
                   <Sparkles size={16} className="mt-0.5 shrink-0" />
                   <div>
                     <p className="text-[10px] uppercase font-mono tracking-[0.15em]">
                       Routed to {FLOW_TITLES[triageRoute]}
                     </p>
-                    <p className="mt-1 text-xs text-[#D8D4CC] font-sans tracking-normal normal-case">
+                    <p className="mt-1 text-xs text-[#3D3D3A] font-sans tracking-normal normal-case">
                       Add a username on the right to begin.
                     </p>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleTriageSend} className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-mono tracking-[0.15em] text-[#9A968D]">
+                  <label className="text-[10px] uppercase font-mono tracking-[0.15em] text-[#3D3D3A]">
                     Tell NG what you are working on
                   </label>
                   <div className="flex gap-2">
@@ -208,21 +207,21 @@ export default function Onboarding({
                       value={triageInput}
                       onChange={(event) => setTriageInput(event.target.value)}
                       placeholder="A rough idea I have been sitting on…"
-                      className="flex-1 bg-transparent border border-[#6B6965] px-3 py-2 text-sm text-white placeholder-[#9A968D] focus:outline-none focus:border-[#FF00A8] font-mono"
+                      className="flex-1 bg-transparent border border-[#525250] px-3 py-2 text-sm text-[#191919] placeholder-[#3D3D3A] focus:outline-none focus:border-[#007D74] font-mono"
                       disabled={chatDisabled}
                       aria-label="Message to NG"
                     />
                     <button
                       type="submit"
                       disabled={chatDisabled || !triageInput.trim()}
-                      className="relative overflow-hidden bg-[#FF00A8] text-black px-4 py-2 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
+                      className="relative overflow-hidden bg-[#191919] text-white px-4 py-2 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
                       aria-label="Send to NG"
                     >
                       <Send size={14} />
                     </button>
                   </div>
                   {triageError && (
-                    <p className="text-xs text-[#B42318]">{triageError}</p>
+                    <p className="text-xs text-[#9E2424]">{triageError}</p>
                   )}
                 </form>
               )}
@@ -235,21 +234,21 @@ export default function Onboarding({
               {username ? (
                 <>
                   <div>
-                    <p className="text-sm text-[#D8D4CC]">
-                      Signed in as <span className="text-white font-semibold">{username}</span>.
+                    <p className="text-sm text-[#3D3D3A]">
+                      Signed in as <span className="text-[#191919] font-semibold">{username}</span>.
                     </p>
                   </div>
 
                   {lastThreadTitle && (
-                    <div className="border border-[#6B6965] bg-[#0f0f0f] p-4">
-                      <div className="flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.15em] text-[#00F1DE] mb-2">
+                    <div className="border border-[#525250] bg-[#FFFFFF] p-4">
+                      <div className="flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.15em] text-[#007D74] mb-2">
                         <BookOpen size={14} /> Continue where you left off
                       </div>
-                      <p className="text-sm text-white truncate">{lastThreadTitle}</p>
+                      <p className="text-sm text-[#191919] truncate">{lastThreadTitle}</p>
                       <button
                         onClick={onContinueSession}
                         disabled={isLoading}
-                        className="mt-3 group relative flex items-center gap-2 border border-white bg-[#F7F5F0] text-black px-4 py-2 text-sm uppercase font-mono transition-all hover:border-[#00F1DE] hover:shadow-[3px_3px_0_0_#00F1DE] disabled:opacity-50 clip-corner"
+                        className="mt-3 group relative flex items-center gap-2 border border-[#191919] bg-[#191919] text-white px-4 py-2 text-sm uppercase font-mono transition-all hover:border-[#007D74] hover:shadow-[3px_3px_0_0_#007D74] disabled:opacity-50 clip-corner"
                       >
                         Continue session <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </button>
@@ -260,22 +259,22 @@ export default function Onboarding({
                     <button
                       onClick={() => onSelect(triageRoute)}
                       disabled={isLoading}
-                      className="group w-full flex items-center justify-center gap-2 bg-[#FF00A8] text-black px-6 py-3 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all"
+                      className="group w-full flex items-center justify-center gap-2 bg-[#191919] text-white px-6 py-3 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all"
                     >
                       Begin {FLOW_TITLES[triageRoute]} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </button>
                   ) : (
-                    <p className="text-xs text-[#9A968D]">
+                    <p className="text-xs text-[#3D3D3A]">
                       NG is figuring out where to take you on the left. Once routed, a Begin button will appear here.
                     </p>
                   )}
                 </>
               ) : (
                 <form onSubmit={handleRouteSubmit}>
-                  <h2 className="text-2xl md:text-3xl font-semibold text-white leading-tight mb-4">
-                    Start your design process from scratch — become a <span className="text-[#00F1DE]">dotai</span> Design Ninja
+                  <h2 className="text-2xl md:text-3xl font-semibold text-[#191919] leading-tight mb-4">
+                    Start your design process from scratch — become a <span className="text-[#007D74]">dotai</span> Design Ninja
                   </h2>
-                  <label className="block text-[10px] uppercase font-mono tracking-[0.15em] text-[#9A968D] mb-2">
+                  <label className="block text-[10px] uppercase font-mono tracking-[0.15em] text-[#3D3D3A] mb-2">
                     Pick your ninja name
                   </label>
                   <div className="flex flex-col sm:flex-row gap-3">
@@ -284,18 +283,18 @@ export default function Onboarding({
                       value={draftUsername}
                       onChange={(event) => setDraftUsername(event.target.value)}
                       placeholder="Enter your username"
-                      className="flex-1 bg-transparent border border-[#6B6965] px-4 py-3 text-white placeholder-[#9A968D] focus:outline-none focus:border-[#FF00A8] font-mono"
+                      className="flex-1 bg-transparent border border-[#525250] px-4 py-3 text-[#191919] placeholder-[#3D3D3A] focus:outline-none focus:border-[#007D74] font-mono"
                       disabled={isLoading}
                     />
                     <button
                       type="submit"
                       disabled={isLoading || !draftUsername.trim()}
-                      className="relative overflow-hidden bg-[#FF00A8] text-black px-6 py-3 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
+                      className="relative overflow-hidden bg-[#191919] text-white px-6 py-3 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
                     >
                       {triageRoute ? 'Begin' : 'Set ninja name'} <ArrowRight size={16} />
                     </button>
                   </div>
-                  <p className="mt-2 text-xs text-[#9A968D]">
+                  <p className="mt-2 text-xs text-[#3D3D3A]">
                     {triageRoute
                       ? `NG will take you straight into ${FLOW_TITLES[triageRoute]}.`
                       : 'Chat with NG on the left first. Your username identifies your session history on this device.'}
@@ -305,11 +304,11 @@ export default function Onboarding({
             </div>
 
             <div className="mt-auto pt-6">
-              <p className="text-xs text-[#9A968D] leading-relaxed">
-                Not a Guru is built by <span className="text-[#00F1DE]">dotai</span>. It asks better questions,
-                scores every stage, and signs off with a <span className="text-[#00F1DE]">dotai</span> Design Ninja certificate addressed to your ninja name.
+              <p className="text-xs text-[#3D3D3A] leading-relaxed">
+                Not a Guru is built by <span className="text-[#007D74]">dotai</span>. It asks better questions,
+                scores every stage, and signs off with a <span className="text-[#007D74]">dotai</span> Design Ninja certificate addressed to your ninja name.
               </p>
-              <p className="mt-4 text-[10px] text-[#9A968D] font-mono tracking-[0.2em]">powered by <span className="text-[#00F1DE]">dotai</span></p>
+              <p className="mt-4 text-[10px] text-[#3D3D3A] font-mono tracking-[0.2em]">powered by <span className="text-[#007D74]">dotai</span></p>
             </div>
           </VectorPanel>
         </div>

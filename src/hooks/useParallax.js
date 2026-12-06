@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 
-// Per dotaitooldesign.md §6.2: parallax is capped at 8 px and never required
-// to understand or use the interface. All hooks below honour
-// `prefers-reduced-motion`.
+// Parallax is capped and never required to understand or use the interface.
+// All hooks below honour `prefers-reduced-motion`.
 
 function getReducedMotion() {
   if (typeof window === 'undefined') return false;

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Book, HelpCircle, Home, PlusCircle, Send, Upload, X } from 'lucide-react';
 import { ErrorMessage, LoadingIndicator, MessageRenderer, ToolActivity } from './Messages';
 import NextQuestCard from './NextQuestCard';
-import OrbitMark from './OrbitMark';
 import QuestTracker from './QuestTracker';
 import QuickReplies from './QuickReplies';
 import Toolbelt from './Toolbelt';
@@ -40,7 +39,7 @@ function buildNextQuest(thread, currentStage, hasWorkflowCard) {
   const questClear = currentStage >= stages.length - 1;
 
   const hasGuruReply = thread.messages.some(
-    (message) => message.type === 'guru' && message.text !== 'Thinking...'
+    (message) => message.type === 'guru' && typeof message.text === 'string' && message.text.trim() !== ''
   );
 
   if (thread.flow === 'start_project' && hasWorkflowCard) {
@@ -191,7 +190,7 @@ export default function ChatWorkspace({
 
   return (
     <div
-      className={`view-enter bg-[#090909] text-white flex h-screen antialiased overflow-hidden ${isEmbed ? 'embed-shell' : ''}`}
+      className={`view-enter bg-[#FCFCFB] text-[#191919] flex h-screen antialiased overflow-hidden ${isEmbed ? 'embed-shell' : ''}`}
     >
       <GeometricBackdrop />
       {!isEmbed && (
@@ -209,11 +208,11 @@ export default function ChatWorkspace({
         <a href="#main-work-surface" className="skip-link">Skip to chat</a>
 
         {/* Product bar */}
-        <header className="border-b border-[#6B6965] bg-[#090909] px-4 py-3 flex items-center justify-between shrink-0 z-10">
+        <header className="border-b border-[#525250] bg-[#FCFCFB] px-4 py-3 flex items-center justify-between shrink-0 z-10">
           {isEmbed ? (
             <button
               onClick={onResetToOnboarding}
-              className="p-2 text-[#C8C5BF] hover:text-white transition-colors"
+              className="p-2 text-[#3D3D3A] hover:text-[#191919] transition-colors"
               aria-label="New chat"
               title="New chat"
             >
@@ -222,7 +221,7 @@ export default function ChatWorkspace({
           ) : (
             <button
               onClick={onOpenHistory}
-              className="p-2 text-[#C8C5BF] hover:text-white transition-colors lg:hidden"
+              className="p-2 text-[#3D3D3A] hover:text-[#191919] transition-colors lg:hidden"
               aria-label="Open history"
             >
               <Book size={20} />
@@ -231,14 +230,13 @@ export default function ChatWorkspace({
 
           <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
             <div className="flex items-center gap-3">
-              <OrbitMark size={26} />
-              <img src="/brand/dotai-logo-mark.png" alt="dotai" className="h-6 w-auto opacity-90" />
-              <h1 className="text-lg sm:text-xl font-semibold tracking-widest text-white uppercase font-mono">
+              <img src="/favicon.svg" alt="dotai" className="h-6 w-auto" />
+              <h1 className="text-lg sm:text-xl font-semibold tracking-widest text-[#191919] uppercase font-mono">
                 {currentThread?.title || 'Not a Guru'}
               </h1>
             </div>
             {username && (
-              <span className="text-[10px] uppercase font-mono tracking-[0.18em] text-[#FF00A8]">
+              <span className="text-[10px] uppercase font-mono tracking-[0.18em] text-[#007D74]">
                 Hi, {username}
               </span>
             )}
@@ -246,7 +244,7 @@ export default function ChatWorkspace({
               <span
                 aria-live="polite"
                 className={`text-[10px] uppercase font-mono tracking-[0.18em] ${
-                  saveStatus.state === 'error' ? 'text-[#B42318]' : 'text-[#6B6965]'
+                  saveStatus.state === 'error' ? 'text-[#9E2424]' : 'text-[#525250]'
                 }`}
               >
                 {saveStatusLabel}
@@ -257,7 +255,7 @@ export default function ChatWorkspace({
           {isEmbed ? (
             <button
               onClick={onOpenHelp}
-              className="p-2 text-[#C8C5BF] hover:text-white transition-colors"
+              className="p-2 text-[#3D3D3A] hover:text-[#191919] transition-colors"
               aria-label="Open help"
             >
               <HelpCircle size={20} />
@@ -266,7 +264,7 @@ export default function ChatWorkspace({
             <div className="flex items-center gap-1">
               <button
                 onClick={onResetToOnboarding}
-                className="p-2 text-[#C8C5BF] hover:text-white transition-colors"
+                className="p-2 text-[#3D3D3A] hover:text-[#191919] transition-colors"
                 aria-label="Back to home"
                 title="Back to home"
               >
@@ -274,14 +272,14 @@ export default function ChatWorkspace({
               </button>
               <button
                 onClick={onOpenHelp}
-                className="p-2 text-[#C8C5BF] hover:text-white transition-colors"
+                className="p-2 text-[#3D3D3A] hover:text-[#191919] transition-colors"
                 aria-label="Open help"
               >
                 <HelpCircle size={20} />
               </button>
               <button
                 onClick={onToggleHistory}
-                className="p-2 text-[#C8C5BF] hover:text-white transition-colors hidden lg:block"
+                className="p-2 text-[#3D3D3A] hover:text-[#191919] transition-colors hidden lg:block"
                 aria-label="Toggle history"
               >
                 <Book size={20} />
@@ -347,15 +345,15 @@ export default function ChatWorkspace({
         </main>
 
         {/* Composer */}
-        <footer className="border-t border-[#6B6965] bg-[#090909] px-4 py-3 shrink-0 z-10">
+        <footer className="border-t border-[#525250] bg-[#FCFCFB] px-4 py-3 shrink-0 z-10">
           <div className="max-w-3xl mx-auto">
             {error && <ErrorMessage error={error} onClose={() => setError(null)} />}
             {uploadedFile && (
-              <div className="mb-2 flex items-center justify-between gap-3 border border-[#6B6965] bg-[#090909] px-3 py-2 text-sm text-[#EFEDE8]">
+              <div className="mb-2 flex items-center justify-between gap-3 border border-[#525250] bg-[#FCFCFB] px-3 py-2 text-sm text-[#191919]">
                 <span className="truncate font-mono text-xs">{uploadedFile.name}</span>
                 <button
                   onClick={clearUploadedFile}
-                  className="text-[#6B6965] hover:text-white transition-colors"
+                  className="text-[#525250] hover:text-[#191919] transition-colors"
                   aria-label="Remove attachment"
                 >
                   <X size={16} />
@@ -363,7 +361,7 @@ export default function ChatWorkspace({
               </div>
             )}
             {revisingFromMessage && (
-              <div className="mb-2 flex items-center justify-between gap-3 border border-[#FF00A8] bg-[#4A002D]/30 px-3 py-2 text-xs font-mono uppercase tracking-[0.12em] text-[#FF00A8]">
+              <div className="mb-2 flex items-center justify-between gap-3 border border-[#007D74] bg-[#E6F3F1]/30 px-3 py-2 text-xs font-mono uppercase tracking-[0.12em] text-[#007D74]">
                 <span className="truncate">
                   Revising from{' '}
                   {new Date(revisingFromMessage.timestamp).toLocaleTimeString([], {
@@ -374,7 +372,7 @@ export default function ChatWorkspace({
                 </span>
                 <button
                   onClick={handleCancelRevision}
-                  className="text-[#FF00A8]/70 hover:text-white transition-colors"
+                  className="text-[#007D74]/70 hover:text-[#191919] transition-colors"
                   aria-label="Cancel revision"
                 >
                   <X size={14} />
@@ -382,7 +380,7 @@ export default function ChatWorkspace({
               </div>
             )}
             {(runner.isScoring || runner.isWorkflowing) && (
-              <div className="mb-2 text-center text-xs uppercase font-mono tracking-widest text-[#FF00A8] animate-pulse">
+              <div className="mb-2 text-center text-xs uppercase font-mono tracking-widest text-[#007D74] animate-pulse">
                 {runner.isScoring ? 'Scoring stage…' : 'Building workflow…'}
               </div>
             )}
@@ -392,10 +390,10 @@ export default function ChatWorkspace({
               disabled={runner.isBusy || !currentThread}
             />
 
-            <div className="relative flex flex-col border border-[#F7F5F0] focus-within:border-[#00F1DE] focus-within:border-b-2 bg-[#090909] transition-colors">
-              <div className="flex items-center gap-2 px-3 py-2 border-b border-[#2a2a2a]">
-                <span className="text-xs uppercase font-mono tracking-wider text-[#6B6965]">Composer</span>
-                <div className="h-px flex-1 bg-[#2a2a2a]" />
+            <div className="relative flex flex-col border border-[#191919] focus-within:border-[#007D74] focus-within:border-b-2 bg-[#FCFCFB] transition-colors">
+              <div className="flex items-center gap-2 px-3 py-2 border-b border-[#C8C8C4]">
+                <span className="text-xs uppercase font-mono tracking-wider text-[#525250]">Composer</span>
+                <div className="h-px flex-1 bg-[#C8C8C4]" />
               </div>
               <div className="flex items-center px-2 py-2">
                 <input
@@ -408,7 +406,7 @@ export default function ChatWorkspace({
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isParsing || runner.isBusy}
-                  className="p-2 text-[#6B6965] hover:text-white disabled:opacity-40 transition-colors"
+                  className="p-2 text-[#525250] hover:text-[#191919] disabled:opacity-40 transition-colors"
                   aria-label="Attach file"
                 >
                   <Upload size={18} />
@@ -424,19 +422,19 @@ export default function ChatWorkspace({
                     }
                   }}
                   placeholder={isParsing ? 'Reading your file…' : 'What are you trying to understand?'}
-                  className="flex-1 bg-transparent px-3 py-2 text-base text-white placeholder-[#6B6965] focus:outline-none font-[var(--font-ui)]"
+                  className="flex-1 bg-transparent px-3 py-2 text-base text-[#191919] placeholder-[#525250] focus:outline-none font-[var(--font-ui)]"
                 />
                 <button
                   onClick={handleSend}
                   disabled={runner.isBusy}
-                  className="relative overflow-hidden bg-[#FF00A8] text-black px-4 py-2 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all"
+                  className="relative overflow-hidden bg-[#191919] text-white px-4 py-2 text-sm uppercase font-mono font-semibold tracking-wider clip-corner hover:brightness-110 disabled:opacity-40 transition-all"
                 >
                   <Send size={16} className="relative z-10" />
                 </button>
               </div>
             </div>
 
-            <div className="mt-2 text-center text-[10px] uppercase text-[#6B6965] font-mono tracking-[0.2em]">
+            <div className="mt-2 text-center text-[10px] uppercase text-[#525250] font-mono tracking-[0.2em]">
               powered by dotai
             </div>
           </div>

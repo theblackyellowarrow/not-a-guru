@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import ParticleAccelerator from './ParticleAccelerator';
 import EnterButton from './EnterButton';
 import GeometricBackdrop from './GeometricBackdrop';
 
@@ -24,26 +23,31 @@ export default function LandingHero({ onEnter, reducedMotion = false }) {
 
   if (phase === 'done') return null;
 
+  const collapseClass = reducedMotion
+    ? 'opacity-0'
+    : 'scale-50 opacity-0';
+
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090909]">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FCFCFB]">
       <GeometricBackdrop />
 
       <div
-        className={`relative z-10 flex flex-col items-center gap-8 transition-all duration-700 ease-out ${
-          phase === 'collapsing' ? 'scale-50 opacity-0' : 'scale-100 opacity-100'
+        className={`relative z-10 flex flex-col items-center gap-7 transition-all duration-700 ease-out ${
+          phase === 'collapsing' ? collapseClass : 'scale-100 opacity-100'
         }`}
       >
-        <ParticleAccelerator
-          size={420}
-          paused={reducedMotion}
-          className="drop-shadow-[0_0_60px_rgba(0,241,222,0.18)]"
-        />
-
-        <EnterButton onClick={handleEnter} size="lg" />
+        <img src="/logo.svg" alt="dotai" className="h-36 md:h-44 w-auto" />
+        <h1 className="text-3xl md:text-4xl font-semibold text-[#191919] tracking-[0.06em]">
+          Not a Guru
+        </h1>
+        <p className="max-w-md text-center text-[#3D3D3A] text-base leading-relaxed">
+          A critical design companion for project framing, process review, and final critique.
+        </p>
+        <EnterButton onClick={handleEnter} />
       </div>
 
-      <p className="relative z-10 mt-10 font-mono uppercase text-[10px] tracking-[0.32em] text-[#9A968D]">
-        Not a Guru · {entered ? 'opening…' : 'click enter to begin'}
+      <p className="relative z-10 mt-10 font-mono uppercase text-[10px] tracking-[0.32em] text-[#3D3D3A]">
+        {entered ? 'opening…' : 'click enter to begin'}
       </p>
     </div>
   );

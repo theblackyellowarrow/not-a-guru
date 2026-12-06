@@ -1,13 +1,13 @@
 import { useId } from 'react';
 
 const PANEL_STROKES = {
-  cyan: '#00F1DE',
-  bone: '#F7F5F0',
+  cyan: '#007D74',
+  bone: '#191919',
 };
 
 const PANEL_FILLS = {
-  cyan: 'rgba(0, 241, 222, 0.06)',
-  bone: 'rgba(247, 245, 240, 0.04)',
+  cyan: 'rgba(0, 125, 116, 0.06)',
+  bone: 'rgba(25, 25, 25, 0.04)',
 };
 
 export default function VectorPanel({
@@ -44,7 +44,7 @@ export default function VectorPanel({
         </defs>
 
         <g clipPath={`url(#${clipId})`}>
-          <rect x="0" y="0" width="100" height="100" fill="rgba(9, 9, 9, 0.92)" />
+          <rect x="0" y="0" width="100" height="100" fill="rgba(252, 252, 251, 0.92)" />
           <rect x="0" y="0" width="100" height="100" fill={fill} />
           <path
             d="M 0 70 C 22 64 38 36 60 30"

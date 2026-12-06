@@ -1,6 +1,5 @@
 import { ArrowRight, MessageSquare, BookOpen, Sparkles } from 'lucide-react';
 import GeometricBackdrop from './GeometricBackdrop';
-import OrbitMark from './OrbitMark';
 
 const FLOW_CARDS = [
   {
@@ -31,37 +30,37 @@ const FLOW_CARDS = [
 
 export default function FlowSelector({ username, onSelectFlow, onOpenHelp }) {
   return (
-    <div className="view-enter bg-[#090909] text-white min-h-screen antialiased overflow-y-auto">
+    <div className="view-enter bg-[#FCFCFB] text-[#191919] min-h-screen antialiased overflow-y-auto">
       <GeometricBackdrop />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 py-8 md:py-12">
         {/* Header */}
         <header className="flex flex-col items-center text-center mb-8 md:mb-10">
           <div className="flex items-center gap-3 mb-4">
-            <OrbitMark size={32} />
-            <h1 className="text-3xl md:text-4xl font-semibold text-white uppercase font-mono tracking-[0.12em]">
+            <img src="/favicon.svg" alt="dotai" className="h-8 w-auto" />
+            <h1 className="text-3xl md:text-4xl font-semibold text-[#191919] uppercase font-mono tracking-[0.12em]">
               Not a Guru
             </h1>
           </div>
           {username && (
-            <p className="text-[#00F1DE] text-lg font-medium tracking-wide">
-              Welcome, <span className="text-[#FF00A8] font-semibold">{username}</span>
+            <p className="text-[#007D74] text-lg font-medium tracking-wide">
+              Welcome, <span className="text-[#007D74] font-semibold">{username}</span>
             </p>
           )}
         </header>
 
         {/* Certificate note */}
-        <div className="mb-10 border border-[#00F1DE] bg-[#003D39]/30 px-6 py-5">
+        <div className="mb-10 border border-[#007D74] bg-[#E6F3F1]/30 px-6 py-5">
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center border border-[#00F1DE] bg-[#090909]">
-              <Sparkles size={20} className="text-[#00F1DE]" />
+            <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center border border-[#007D74] bg-[#FCFCFB]">
+              <Sparkles size={20} className="text-[#007D74]" />
             </div>
             <div>
-              <p className="text-sm text-white leading-relaxed">
-                <span className="text-[#00F1DE] font-semibold">For the full Design Ninja certificate</span>, begin at the{' '}
-                <span className="text-[#FF00A8] font-semibold">1st</span>. Complete all three flows to earn your rank.
+              <p className="text-sm text-[#191919] leading-relaxed">
+                <span className="text-[#007D74] font-semibold">For the full Design Ninja certificate</span>, begin at the{' '}
+                <span className="text-[#007D74] font-semibold">1st</span>. Complete all three flows to earn your rank.
               </p>
-              <p className="mt-2 text-xs text-[#9A968D]">
+              <p className="mt-2 text-xs text-[#3D3D3A]">
                 But feel free to try anything — each flow stands on its own.
               </p>
             </div>
@@ -76,8 +75,8 @@ export default function FlowSelector({ username, onSelectFlow, onOpenHelp }) {
               onClick={() => onSelectFlow(flow.key)}
               className={`group relative text-left border transition-all duration-200 hover:scale-[1.02] focus:outline-none ${
                 flow.recommended
-                  ? 'border-[#00F1DE] bg-[#003D39]/20'
-                  : 'border-[#6B6965] bg-[#090909]/90 hover:border-[#00F1DE]/60'
+                  ? 'border-[#007D74] bg-[#E6F3F1]/20'
+                  : 'border-[#525250] bg-[#FCFCFB]/90 hover:border-[#007D74]/60'
               }`}
               style={{
                 clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))',
@@ -85,7 +84,7 @@ export default function FlowSelector({ username, onSelectFlow, onOpenHelp }) {
             >
               {/* Recommended badge */}
               {flow.recommended && (
-                <div className="absolute -top-3 left-4 px-3 py-1 bg-[#FF00A8] text-black text-[10px] uppercase font-mono tracking-wider">
+                <div className="absolute -top-3 left-4 px-3 py-1 bg-[#007D74] text-white text-[10px] uppercase font-mono tracking-wider">
                   Recommended
                 </div>
               )}
@@ -93,38 +92,38 @@ export default function FlowSelector({ username, onSelectFlow, onOpenHelp }) {
               <div className="p-6">
                 {/* Number and icon */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[#6B6965] font-mono text-sm">{flow.number}</span>
+                  <span className="text-[#525250] font-mono text-sm">{flow.number}</span>
                   <div className={`w-10 h-10 flex items-center justify-center border ${
-                    flow.recommended ? 'border-[#00F1DE]' : 'border-[#6B6965]'
+                    flow.recommended ? 'border-[#007D74]' : 'border-[#525250]'
                   }`}>
-                    <flow.icon size={18} className={flow.recommended ? 'text-[#00F1DE]' : 'text-[#C8C5BF]'} />
+                    <flow.icon size={18} className={flow.recommended ? 'text-[#007D74]' : 'text-[#3D3D3A]'} />
                   </div>
                 </div>
 
                 {/* Title */}
-                <h2 className={`text-lg font-semibold mb-2 ${flow.recommended ? 'text-[#00F1DE]' : 'text-white'}`}>
+                <h2 className={`text-lg font-semibold mb-2 ${flow.recommended ? 'text-[#007D74]' : 'text-[#191919]'}`}>
                   {flow.title}
                 </h2>
 
                 {/* Description */}
-                <p className="text-sm text-[#9A968D] leading-relaxed mb-6">
+                <p className="text-sm text-[#3D3D3A] leading-relaxed mb-6">
                   {flow.description}
                 </p>
 
                 {/* CTA */}
                 <div className="flex items-center gap-2 text-[10px] uppercase font-mono tracking-wider">
-                  <span className={flow.recommended ? 'text-[#FF00A8]' : 'text-[#6B6965] group-hover:text-[#00F1DE]'}>
+                  <span className={flow.recommended ? 'text-[#007D74]' : 'text-[#525250] group-hover:text-[#007D74]'}>
                     Begin
                   </span>
                   <ArrowRight size={14} className={`transition-transform group-hover:translate-x-1 ${
-                    flow.recommended ? 'text-[#FF00A8]' : 'text-[#6B6965] group-hover:text-[#00F1DE]'
+                    flow.recommended ? 'text-[#007D74]' : 'text-[#525250] group-hover:text-[#007D74]'
                   }`} />
                 </div>
               </div>
 
               {/* Hover accent line */}
               <div className={`absolute bottom-0 left-0 h-0.5 transition-all duration-300 ${
-                flow.recommended ? 'w-full bg-[#00F1DE]' : 'w-0 group-hover:w-full bg-[#00F1DE]/60'
+                flow.recommended ? 'w-full bg-[#007D74]' : 'w-0 group-hover:w-full bg-[#007D74]/60'
               }`} />
             </button>
           ))}
@@ -134,7 +133,7 @@ export default function FlowSelector({ username, onSelectFlow, onOpenHelp }) {
         <div className="mt-12 text-center">
           <button
             onClick={onOpenHelp}
-            className="text-xs text-[#6B6965] hover:text-[#00F1DE] transition-colors font-mono uppercase tracking-wider"
+            className="text-xs text-[#525250] hover:text-[#007D74] transition-colors font-mono uppercase tracking-wider"
           >
             Need help choosing?
           </button>

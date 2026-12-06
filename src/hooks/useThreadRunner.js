@@ -37,6 +37,8 @@ export default function useThreadRunner({
   const [isScoring, setIsScoring] = useState(false);
   const [isWorkflowing, setIsWorkflowing] = useState(false);
   const handledMessageIdsRef = useRef(new Set());
+  const attemptedScoreStagesRef = useRef(new Set());
+  const attemptedWorkflowRef = useRef(new Set());
   const inFlightRef = useRef(false);
 
   // 1. Chat reply (streaming) after a user message.
@@ -186,6 +188,10 @@ export default function useThreadRunner({
     );
     if (alreadyScored) return;
 
+    const scoreAttemptKey = `${currentThread.id}:${currentStage}`;
+    if (attemptedScoreStagesRef.current.has(scoreAttemptKey)) return;
+    attemptedScoreStagesRef.current.add(scoreAttemptKey);
+
     const stages = getFlowStages(currentThread.flow);
     const stageLabel = stages[currentStage];
 
@@ -258,6 +264,9 @@ export default function useThreadRunner({
 
     const alreadyProposed = currentThread.messages.some((message) => message.type === 'workflow_card');
     if (alreadyProposed) return;
+
+    if (attemptedWorkflowRef.current.has(currentThread.id)) return;
+    attemptedWorkflowRef.current.add(currentThread.id);
 
     const runWorkflow = async () => {
       const activeThreadId = currentThread.id;
@@ -361,6 +370,8 @@ export default function useThreadRunner({
 
   const repeatProblemBuilder = useCallback(() => {
     handledMessageIdsRef.current.clear();
+    attemptedScoreStagesRef.current.clear();
+    attemptedWorkflowRef.current.clear();
     setError(null);
     setIsScoring(false);
     setIsWorkflowing(false);

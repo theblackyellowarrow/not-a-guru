@@ -6,6 +6,63 @@ const OPENAI_API_URL = 'https://api.openai.com/v1/responses';
 // past the model context window.
 const MAX_PAYLOAD_BYTES = 4 * 1024 * 1024;
 const MAX_TEXT_PART_CHARS = 60000;
+// The model is pinned server-side. Never trust the client's choice of model or
+// token budget: an open endpoint would otherwise let a caller burn quota on an
+// expensive model.
+const DEFAULT_MODEL = 'gpt-4.1-mini';
+const MAX_OUTPUT_TOKENS = 1000;
+
+// Best-effort in-memory rate limiting. This is per-function-instance, so it is
+// not a hard guarantee on a serverless platform, but it stops casual abuse of
+// the open proxy (each warm instance keeps its own bucket).
+const RATE_LIMIT_MAX = 30;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const rateBuckets = new Map();
+
+function clientIp(req) {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded) {
+    return forwarded.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip) || { count: 0, resetAt: now + RATE_LIMIT_WINDOW_MS };
+
+  if (now > bucket.resetAt) {
+    bucket.count = 1;
+    bucket.resetAt = now + RATE_LIMIT_WINDOW_MS;
+  } else {
+    bucket.count += 1;
+  }
+  rateBuckets.set(ip, bucket);
+
+  if (rateBuckets.size > 5000) {
+    for (const [key, value] of rateBuckets) {
+      if (now > value.resetAt) rateBuckets.delete(key);
+    }
+  }
+
+  return bucket.count > RATE_LIMIT_MAX;
+}
+
+// Optional origin allowlist. When ALLOWED_ORIGINS is unset, non-browser callers
+// are still covered by rate limiting; browsers on other origins are already
+// blocked by CORS (the proxy never sets Access-Control-Allow-Origin).
+function isOriginAllowed(req) {
+  const allowed = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  if (allowed.length === 0) return true;
+
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  return allowed.includes(origin);
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -20,7 +77,18 @@ export default async function handler(req, res) {
     return;
   }
 
-  const { payload, stream = false, model = 'gpt-4.1-mini' } = req.body || {};
+  const ip = clientIp(req);
+  if (isRateLimited(ip)) {
+    res.status(429).json({ error: 'Too many requests. Slow down and try again shortly.' });
+    return;
+  }
+
+  if (!isOriginAllowed(req)) {
+    res.status(403).json({ error: 'Origin not allowed.' });
+    return;
+  }
+
+  const { payload, stream = false } = req.body || {};
   if (!payload) {
     res.status(400).json({ error: 'Missing OpenAI payload.' });
     return;
@@ -33,6 +101,8 @@ export default async function handler(req, res) {
     return;
   }
 
+  const model = process.env.OPENAI_MODEL || DEFAULT_MODEL;
+
   const controller = new AbortController();
   const timeoutMs = 20000;
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -41,7 +111,7 @@ export default async function handler(req, res) {
     const requestBody = {
       model,
       input: translateContentsToResponsesInput(payload.contents || []),
-      max_output_tokens: payload.maxOutputTokens || 220,
+      max_output_tokens: Math.min(payload.maxOutputTokens || 220, MAX_OUTPUT_TOKENS),
     };
 
     if (payload.instructions) {

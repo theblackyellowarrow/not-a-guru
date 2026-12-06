@@ -428,8 +428,8 @@ export function generateCertificateHtml({ title, username, date, scores, rank, a
             <td class="score"><strong>${escapeHtml(score.score)}</strong> <span class="of">/ 100</span></td>
             <td>
               <div class="rationale">${escapeHtml(score.rationale)}</div>
-              ${score.strengths.length ? `<div class="tag-row"><span class="tag tag-cyan">Strengths</span><span class="tag-body">${escapeHtml(score.strengths.join(' · '))}</span></div>` : ''}
-              ${score.weaknesses.length ? `<div class="tag-row"><span class="tag tag-fuchsia">Weaknesses</span><span class="tag-body">${escapeHtml(score.weaknesses.join(' · '))}</span></div>` : ''}
+              ${score.strengths.length ? `<div class="tag-row"><span class="tag tag-teal">Strengths</span><span class="tag-body">${escapeHtml(score.strengths.join(' · '))}</span></div>` : ''}
+              ${score.weaknesses.length ? `<div class="tag-row"><span class="tag tag-teal">Weaknesses</span><span class="tag-body">${escapeHtml(score.weaknesses.join(' · '))}</span></div>` : ''}
               ${score.suggestedImprovement ? `<div class="improve">Next move: ${escapeHtml(score.suggestedImprovement)}</div>` : ''}
             </td>
           </tr>`
@@ -457,37 +457,36 @@ export function generateCertificateHtml({ title, username, date, scores, rank, a
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)} — dotai Design Ninja Certificate</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap');
-    body { margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; background: #090909; color: #F7F5F0; }
-    .sheet { max-width: 820px; margin: 40px auto; border: 2px solid #F7F5F0; padding: 56px; background: #090909; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #00F1DE; padding-bottom: 24px; margin-bottom: 32px; }
-    .brand { font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em; color: #00F1DE; }
-    h1 { font-family: 'IBM Plex Mono', monospace; font-size: 30px; text-transform: uppercase; margin: 12px 0 0; letter-spacing: 0.04em; }
-    .rank-stamp { border: 2px solid #FF00A8; padding: 14px 20px; text-align: center; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.18em; }
-    .rank-stamp .label { font-size: 11px; color: #FF00A8; }
-    .rank-stamp .value { font-size: 22px; margin-top: 6px; color: #FF00A8; }
-    .rank-stamp .avg { font-size: 12px; color: #C8C5BF; margin-top: 4px; letter-spacing: 0.1em; }
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap');
+    body { margin: 0; font-family: 'Instrument Sans', system-ui, sans-serif; background: #FCFCFB; color: #191919; }
+    .sheet { max-width: 820px; margin: 40px auto; border: 2px solid #191919; padding: 56px; background: #FCFCFB; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #007D74; padding-bottom: 24px; margin-bottom: 32px; }
+    .brand { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em; color: #007D74; }
+    h1 { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 30px; text-transform: uppercase; margin: 12px 0 0; letter-spacing: 0.04em; }
+    .rank-stamp { border: 2px solid #007D74; padding: 14px 20px; text-align: center; font-family: 'Instrument Sans', system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.18em; }
+    .rank-stamp .label { font-size: 11px; color: #007D74; }
+    .rank-stamp .value { font-size: 22px; margin-top: 6px; color: #007D74; }
+    .rank-stamp .avg { font-size: 12px; color: #3D3D3A; margin-top: 4px; letter-spacing: 0.1em; }
     .meta { margin: 24px 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
-    .meta div { font-size: 14px; color: #C8C5BF; }
-    .meta strong { color: #F7F5F0; font-weight: 600; }
+    .meta div { font-size: 14px; color: #3D3D3A; }
+    .meta strong { color: #191919; font-weight: 600; }
     .flow { margin-top: 28px; }
-    .flow h2 { font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.18em; color: #00F1DE; margin: 0 0 12px; border-left: 2px solid #00F1DE; padding-left: 10px; }
+    .flow h2 { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.18em; color: #007D74; margin: 0 0 12px; border-left: 2px solid #007D74; padding-left: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
-    th { text-align: left; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #00F1DE; border-bottom: 1px solid #6B6965; padding: 10px 8px; }
-    td { border-bottom: 1px solid #2a2a2a; padding: 14px 8px; vertical-align: top; color: #EFEDE8; }
+    th { text-align: left; text-transform: uppercase; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.12em; color: #007D74; border-bottom: 1px solid #525250; padding: 10px 8px; }
+    td { border-bottom: 1px solid #C8C8C4; padding: 14px 8px; vertical-align: top; color: #191919; }
     td .stage { font-weight: 600; }
-    td .confidence { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #6B6965; margin-top: 4px; }
-    td.score { font-family: 'IBM Plex Mono', monospace; font-size: 16px; white-space: nowrap; }
-    td.score strong { color: #FF00A8; font-size: 22px; }
-    td.score .of { color: #6B6965; font-size: 11px; }
+    td .confidence { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #525250; margin-top: 4px; }
+    td.score { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 16px; white-space: nowrap; }
+    td.score strong { color: #007D74; font-size: 22px; }
+    td.score .of { color: #525250; font-size: 11px; }
     td .rationale { line-height: 1.5; margin-bottom: 8px; }
     td .tag-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; font-size: 12px; }
-    td .tag { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; padding: 2px 6px; flex-shrink: 0; }
-    .tag-cyan { color: #00F1DE; border: 1px solid #00F1DE; }
-    .tag-fuchsia { color: #FF00A8; border: 1px solid #FF00A8; }
-    td .tag-body { color: #C8C5BF; line-height: 1.4; }
-    td .improve { margin-top: 8px; font-size: 12px; color: #EFEDE8; border-left: 2px solid #FF00A8; padding-left: 8px; font-style: italic; }
-    .footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #2a2a2a; font-size: 12px; color: #6B6965; font-family: 'IBM Plex Mono', monospace; text-align: center; letter-spacing: 0.1em; }
+    td .tag { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; padding: 2px 6px; flex-shrink: 0; }
+    .tag-teal { color: #007D74; border: 1px solid #007D74; }
+    td .tag-body { color: #3D3D3A; line-height: 1.4; }
+    td .improve { margin-top: 8px; font-size: 12px; color: #191919; border-left: 2px solid #007D74; padding-left: 8px; font-style: italic; }
+    .footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #C8C8C4; font-size: 12px; color: #525250; font-family: 'Instrument Sans', system-ui, sans-serif; text-align: center; letter-spacing: 0.1em; }
     @media print { body { background: #fff; color: #000; } .sheet { border: 1px solid #000; } td .improve { color: #000; } }
   </style>
 </head>
@@ -497,7 +496,7 @@ export function generateCertificateHtml({ title, username, date, scores, rank, a
       <div>
         <div class="brand">dotai · Not a Guru</div>
         <h1>Design Ninja Certificate</h1>
-        <div style="margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C8C5BF; text-transform: uppercase; letter-spacing: 0.16em;">Prepared for ${escapeHtml(username || 'Unnamed')}</div>
+        <div style="margin-top: 6px; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 12px; color: #3D3D3A; text-transform: uppercase; letter-spacing: 0.16em;">Prepared for ${escapeHtml(username || 'Unnamed')}</div>
       </div>
       <div class="rank-stamp">
         <div class="label">Rank</div>

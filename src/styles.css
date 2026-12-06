@@ -1,37 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --dot-cyan: #00f1de;
-  --dot-cyan-dark: #007f76;
-  --dot-cyan-soft: #c9fff9;
-  --dot-cyan-deep: #003d39;
+  /* dotai design system — ink on paper (3 December 2026) */
+  --paper: #fcfcfb;
+  --white: #ffffff;
+  --relief: #e3e3e0;
+  --ink: #191919;
+  --muted-ink: #3d3d3a;
+  --rule: #c8c8c4;
+  --control-edge: #525250;
+  --teal-functional: #007d74;
+  --teal-decorative: #00f2de;
+  --teal-soft: #e6f3f1;
+  --error: #9e2424;
 
-  --dot-fuchsia: #ff00a8;
-  --dot-fuchsia-dark: #a60063;
-  --dot-fuchsia-soft: #ffd6ee;
-  --dot-fuchsia-deep: #4a002d;
-
-  --vector-lilac: #9e7bff;
-  --vector-blue: #3e6bff;
-  --vector-coral: #ff6b61;
-  --vector-silver: #d9d8d2;
-
-  --dot-ink: #090909;
-  --dot-paper: #f7f5f0;
+  /* Legacy aliases — kept so existing var() references resolve to the new palette */
+  --dot-cyan: #007d74;
+  --dot-cyan-dark: #005f58;
+  --dot-cyan-soft: #e6f3f1;
+  --dot-cyan-deep: #e6f3f1;
+  --dot-fuchsia: #007d74;
+  --dot-fuchsia-dark: #005f58;
+  --dot-fuchsia-soft: #e6f3f1;
+  --dot-fuchsia-deep: #e6f3f1;
+  --dot-ink: #191919;
+  --dot-paper: #fcfcfb;
   --dot-white: #ffffff;
-  --dot-grey-100: #efede8;
-  --dot-grey-300: #c8c5bf;
-  --dot-grey-600: #6b6965;
+  --dot-grey-100: #3d3d3a;
+  --dot-grey-300: #525250;
+  --dot-grey-600: #525250;
+  --dot-success: #007d74;
+  --dot-warning: #3d3d3a;
+  --dot-error: #9e2424;
+  --vector-lilac: #007d74;
+  --vector-blue: #007d74;
+  --vector-coral: #007d74;
+  --vector-silver: #c8c8c4;
 
-  --dot-success: #157a4a;
-  --dot-warning: #a45a00;
-  --dot-error: #b42318;
-
-  --font-ui: 'IBM Plex Sans', Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-  --font-reading: 'Source Serif 4', Georgia, serif;
+  --font-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Instrument Sans', system-ui, sans-serif;
+  --font-reading: 'Instrument Sans', system-ui, sans-serif;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -66,41 +76,38 @@ body,
 body {
   margin: 0;
   font-family: var(--font-ui);
-  background: var(--dot-ink);
-  color: var(--dot-white);
+  background: var(--dot-paper);
+  color: var(--dot-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body.embed-mode {
-  background: var(--dot-ink);
+  background: var(--dot-paper);
 }
 
 body.embed-mode #root {
   height: 100vh;
 }
 
+/* Fixed relief orb — a single circular impression, per the design direction. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.08;
-  background-image: url('/brand/dotai-dots.png');
-  background-repeat: no-repeat;
-  background-position: 50% 35%;
-  background-size: min(1100px, 120vw) auto;
-  mix-blend-mode: screen;
-  filter: saturate(1.2) contrast(1.1);
+  opacity: 0.7;
+  background: radial-gradient(circle at 80% 24%, var(--relief) 0%, rgba(227, 227, 224, 0) 52%);
 }
 
-/* Operational mono utility */
+/* Operational mono utility (rendered with Instrument Sans per the single-family rule) */
 .font-mono {
   font-family: var(--font-mono);
+  letter-spacing: 0.04em;
 }
 
-/* Reading serif utility */
+/* Reading serif utility (mapped to Instrument Sans) */
 .font-serif-reading {
   font-family: var(--font-reading);
 }
@@ -135,9 +142,7 @@ body::before {
   animation: view-in var(--motion-base) var(--ease-enter, ease-out) both;
 }
 
-/* Hover parallax — subtle mouse-following tilt/lift on cards and buttons.
-   The host element sets --hover-x and --hover-y on pointermove (already
-   handled inline in handlers, with a reset on mouseleave). */
+/* Hover parallax — subtle mouse-following tilt/lift on cards and buttons. */
 .parallax-card {
   --hover-x: 0px;
   --hover-y: 0px;
@@ -157,7 +162,7 @@ body::before {
     color: transparent;
   }
   50% {
-    color: var(--dot-fuchsia);
+    color: var(--dot-cyan);
   }
 }
 
@@ -196,18 +201,18 @@ body::before {
 
 /* Prose styles for generated text */
 .prose-styles {
-  color: var(--dot-white);
+  color: var(--dot-ink);
   font-family: var(--font-ui);
   font-size: 1rem;
   line-height: 1.55;
 }
 .prose-styles strong {
-  color: var(--dot-white);
+  color: var(--dot-ink);
   font-weight: 600;
 }
 
 .prose-styles em {
-  color: var(--dot-grey-100);
+  color: var(--dot-muted, var(--muted-ink));
   font-style: italic;
 }
 
@@ -231,46 +236,46 @@ body::before {
 .prose-styles h4,
 .prose-styles h5,
 .prose-styles h6 {
-  color: var(--dot-white);
+  color: var(--dot-ink);
   font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .prose-styles code {
-  color: var(--dot-fuchsia);
+  color: var(--dot-cyan);
   font-family: var(--font-mono);
   font-size: 0.95em;
 }
 
 .prose-styles pre {
-  background: var(--dot-ink);
-  border: 1px solid var(--dot-grey-300);
+  background: var(--dot-paper);
+  border: 1px solid var(--rule);
   padding: 1rem;
   overflow-x: auto;
   border-radius: var(--radius-panel);
 }
 
 .prose-styles blockquote {
-  border-left: 3px solid var(--dot-fuchsia);
+  border-left: 3px solid var(--dot-cyan);
   padding-left: 1rem;
-  color: var(--dot-grey-300);
+  color: var(--muted-ink);
   margin-left: 0;
 }
 
 .prose-styles a {
-  color: var(--dot-fuchsia);
+  color: var(--dot-cyan);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose-styles a:hover {
-  color: var(--dot-fuchsia-soft);
+  color: var(--dot-cyan-dark);
 }
 
 .prose-styles hr {
-  border-color: var(--dot-grey-600);
+  border-color: var(--rule);
   margin: 1.5rem 0;
 }
 
@@ -281,18 +286,17 @@ body::before {
 
 .prose-styles th,
 .prose-styles td {
-  border: 1px solid var(--dot-grey-300);
+  border: 1px solid var(--rule);
   padding: 0.5rem;
   text-align: left;
 }
 
 .prose-styles th {
-  background: var(--dot-ink);
-  color: var(--dot-white);
+  background: var(--relief);
+  color: var(--dot-ink);
 }
 
-/* Vector Cut: clip the top-right corner by 8px. Used by primary affordances
-   per dotaitooldesign.md §14.1. Components layer fuchsia contour lines on top. */
+/* Vector Cut: clip the top-right corner by 8px. */
 .clip-corner {
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
 }
@@ -301,8 +305,8 @@ body::before {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
 
-/* Field margin vector: a narrow column of drifting cyan with brief fuchsia
-   peaks per dotaitooldesign.md §4.3 / §9.4. Respects the reduced-motion override. */
+/* Field margin vector: a narrow column of functional teal with decorative teal
+   peaks. Respects the reduced-motion override. */
 .field-vector {
   position: relative;
   width: 2px;
@@ -312,15 +316,15 @@ body::before {
       to bottom,
       transparent 0%,
       var(--dot-cyan) 18%,
-      var(--dot-fuchsia) 22%,
+      var(--teal-decorative) 22%,
       var(--dot-cyan) 26%,
       transparent 38%,
       var(--dot-cyan) 52%,
-      var(--dot-fuchsia) 56%,
+      var(--teal-decorative) 56%,
       var(--dot-cyan) 60%,
       transparent 72%,
       var(--dot-cyan) 84%,
-      var(--dot-fuchsia) 88%,
+      var(--teal-decorative) 88%,
       var(--dot-cyan) 92%,
       transparent 100%
     );
@@ -334,8 +338,7 @@ body::before {
   to   { background-position: 0 200%; }
 }
 
-/* Tool activity rail: a cyan line travels through the row with a fuchsia
-   point at its leading edge per §9.4 Tool activity. */
+/* Tool activity rail: a teal line travels through the row with a leading point. */
 .tool-activity {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -356,7 +359,7 @@ body::before {
       to right,
       var(--dot-cyan) 0%,
       var(--dot-cyan) 60%,
-      var(--dot-fuchsia) 100%
+      var(--teal-decorative) 100%
     );
   box-shadow: 0 0 0 0 transparent;
   animation: tool-pulse 1.6s ease-in-out infinite;
@@ -369,17 +372,16 @@ body::before {
 
 /* Accessibility */
 :focus-visible {
-  outline: 2px solid var(--dot-fuchsia);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 1px var(--dot-ink) inset;
+  outline: 2px solid var(--teal-functional);
+  outline-offset: 3px;
 }
 
 .skip-link {
   position: absolute;
   top: -40px;
   left: 8px;
-  background: var(--dot-fuchsia);
-  color: var(--dot-ink);
+  background: var(--dot-ink);
+  color: var(--dot-paper);
   padding: 6px 10px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -416,19 +418,6 @@ body::before {
 
   .field-vector {
     opacity: 0.35;
-    background:
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        var(--dot-cyan) 30%,
-        var(--dot-fuchsia) 33%,
-        var(--dot-cyan) 36%,
-        transparent 50%,
-        var(--dot-cyan) 70%,
-        var(--dot-fuchsia) 73%,
-        var(--dot-cyan) 76%,
-        transparent 100%
-      );
     animation: none;
   }
 

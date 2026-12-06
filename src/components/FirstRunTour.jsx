@@ -24,25 +24,25 @@ export default function FirstRunTour({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-xl border border-[#F7F5F0] bg-[#090909] text-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#6B6965] px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="w-full max-w-xl border border-[#191919] bg-[#FCFCFB] text-[#191919] shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#525250] px-6 py-4">
           <h2 className="text-xl font-semibold uppercase font-mono tracking-wider">Quick Tour</h2>
-          <button onClick={onClose} className="text-[#C8C5BF] hover:text-white transition-colors" aria-label="Close tour">
+          <button onClick={onClose} className="text-[#3D3D3A] hover:text-[#191919] transition-colors" aria-label="Close tour">
             <X size={18} />
           </button>
         </div>
         <div className="px-6 py-5 space-y-3 text-sm leading-relaxed">
-          <div className="text-[10px] uppercase font-mono text-[#6B6965] tracking-[0.15em]">
+          <div className="text-[10px] uppercase font-mono text-[#525250] tracking-[0.15em]">
             Step {stepIndex + 1} of {STEPS.length}
           </div>
-          <div className="text-lg font-semibold uppercase font-mono tracking-wider text-white">{step.title}</div>
-          <div className="text-[#C8C5BF]">{step.body}</div>
+          <div className="text-lg font-semibold uppercase font-mono tracking-wider text-[#191919]">{step.title}</div>
+          <div className="text-[#3D3D3A]">{step.body}</div>
         </div>
-        <div className="border-t border-[#6B6965] px-6 py-4 flex items-center justify-between gap-3">
+        <div className="border-t border-[#525250] px-6 py-4 flex items-center justify-between gap-3">
           <button
             onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-            className="border border-[#6B6965] px-4 py-2 text-sm font-semibold uppercase font-mono text-[#C8C5BF] hover:border-[#00F1DE] hover:text-white disabled:opacity-40 transition-colors"
+            className="border border-[#525250] px-4 py-2 text-sm font-semibold uppercase font-mono text-[#3D3D3A] hover:border-[#007D74] hover:text-[#191919] disabled:opacity-40 transition-colors"
             disabled={stepIndex === 0}
           >
             Back
@@ -50,7 +50,7 @@ export default function FirstRunTour({ isOpen, onClose }) {
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="border border-[#6B6965] px-4 py-2 text-sm font-semibold uppercase font-mono text-[#C8C5BF] hover:border-[#00F1DE] hover:text-white transition-colors"
+              className="border border-[#525250] px-4 py-2 text-sm font-semibold uppercase font-mono text-[#3D3D3A] hover:border-[#007D74] hover:text-[#191919] transition-colors"
             >
               Skip
             </button>
@@ -62,7 +62,7 @@ export default function FirstRunTour({ isOpen, onClose }) {
                 }
                 setStepIndex((prev) => prev + 1);
               }}
-              className="bg-[#FF00A8] text-black px-4 py-2 text-sm font-semibold uppercase font-mono tracking-wider hover:brightness-110 transition-all clip-corner"
+              className="bg-[#191919] text-white px-4 py-2 text-sm font-semibold uppercase font-mono tracking-wider hover:brightness-110 transition-all clip-corner"
             >
               {stepIndex >= STEPS.length - 1 ? 'Done' : 'Next'}
             </button>

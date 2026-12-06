@@ -22,7 +22,7 @@ export default function Toolbelt({ messages, flow, onToolUse, isLoading }) {
         <button
           disabled={isLoading}
           onClick={() => onToolUse('personas')}
-          className="flex items-center gap-2 text-sm border border-[#FF00A8] text-[#FF00A8] px-4 py-2 hover:bg-[#FF00A8] hover:text-black transition-colors disabled:opacity-50 uppercase font-mono tracking-wider clip-corner"
+          className="flex items-center gap-2 text-sm border border-[#007D74] text-[#007D74] px-4 py-2 hover:bg-[#007D74] hover:text-white transition-colors disabled:opacity-50 uppercase font-mono tracking-wider clip-corner"
         >
           <Users size={16} /> Draft Personas
         </button>
@@ -31,7 +31,7 @@ export default function Toolbelt({ messages, flow, onToolUse, isLoading }) {
         <button
           disabled={isLoading}
           onClick={() => onToolUse('blindspots')}
-          className="flex items-center gap-2 text-sm border border-[#A45A00] text-[#A45A00] px-4 py-2 hover:bg-[#A45A00]/20 transition-colors disabled:opacity-50 uppercase font-mono tracking-wider"
+          className="flex items-center gap-2 text-sm border border-[#3D3D3A] text-[#3D3D3A] px-4 py-2 hover:bg-[#3D3D3A]/20 transition-colors disabled:opacity-50 uppercase font-mono tracking-wider"
         >
           <ShieldAlert size={16} /> Check for Bias
         </button>
