@@ -108,6 +108,17 @@ Not a Guru is best evaluated by whether it improves the quality of work produced
 - A downloadable dotai Design Ninja certificate
 - A server-side OpenAI proxy at `api/openai.js` (model pinning, token cap, rate limiting)
 - GitHub Actions for CI
+- The dotai ink-on-paper design system with brand assets (`logo.svg`, `favicon.svg`, `og.png`)
+
+## Design system and brand
+
+Not a Guru follows the dotai ink-on-paper design system. The authoritative guide is `design/newdotaidesign.md` (the earlier `dotaitooldesign.md` has been superseded).
+
+- **Palette:** Paper `#FCFCFB`, White `#FFFFFF`, Relief `#E3E3E0`, Ink `#191919`, Muted ink `#3D3D3A`, Rule `#C8C8C4`, Control edge `#525250`, Functional teal `#007D74`, Decorative teal `#00F2DE`, Error `#9E2424`. Fuchsia, gold and legacy cyan are retired.
+- **Typography:** Instrument Sans (regular and semibold) as a single family with a system fallback.
+- **Identity:** the stacked wordmark (`public/logo.svg`) carries the brand; the compact dot (`public/favicon.svg`) is used for the favicon and small marks. Keep the two distinct — do not redraw the wordmark in a generic font.
+- **Social preview:** `public/og.png` (1200×630).
+- **Focus and motion:** 2 px teal focus outline with 3 px offset; decorative motion is bounded and respects `prefers-reduced-motion`.
 
 ## How to use
 
@@ -141,6 +152,8 @@ Copy `.env.example` and set the values you need:
   Server-side model. The proxy pins the model to this value and ignores any model the client sends. Defaults to `gpt-4.1-mini`.
 - `ALLOWED_ORIGINS`
   Optional, comma-separated list of allowed request origins. When set, only these origins may call the proxy. When unset, non-browser callers are still rate-limited and cross-origin browsers are blocked by CORS.
+- `OPENAI_HEALTH_MODEL`
+  Optional; the model used by the `api/health.js` upstream check. Defaults to `gpt-4.1-mini`.
 - `VITE_OPENAI_PROXY_URL`
   Defaults to `/api/openai`.
 - `VITE_OPENAI_MODEL`
@@ -163,27 +176,30 @@ This repo includes:
 
 ## Deployment options
 
-### Recommended public deployment
+### Production (Vercel)
 
-Use a platform that can host both the static frontend and the `api/openai.js` serverless function from this GitHub repo, such as Vercel.
+The app is deployed to Vercel at <https://not-a-guru.vercel.app>.
 
-Why this is the recommended path:
+Vercel hosts both the static frontend and the `api/openai.js` serverless function, so the OpenAI key stays server-side and the frontend simply calls `/api/openai`.
 
-- The OpenAI key stays server-side as `OPENAI_API_KEY`
-- The frontend talks to `/api/openai`
-- The app can be publicly accessible without shipping the real key to the browser
+Set these in the Vercel project environment:
 
-For this setup:
-
-1. Import the GitHub repo into Vercel.
-2. Set `OPENAI_API_KEY` in the Vercel project environment.
-3. Optionally set `OPENAI_MODEL` (server-side; defaults to `gpt-4.1-mini`).
-4. Optionally set `ALLOWED_ORIGINS` to restrict which origins may call the proxy.
-5. Optionally set `VITE_OPENAI_PROXY_URL=/api/openai`.
+1. `OPENAI_API_KEY` (required)
+2. `OPENAI_MODEL` (optional; defaults to `gpt-4.1-mini`)
+3. `ALLOWED_ORIGINS` (optional)
 
 `vercel.json` is included for SPA routing.
 
-Note: the `.github/workflows/deploy.yml` "GitHub Pages Preview" workflow ships only the static frontend (`dist/`). GitHub Pages cannot run the `api/openai.js` serverless function, so that preview is UI-only and the chat will not work. Use Vercel (or a similar host that runs serverless functions) for a working deployment.
+There are two ways to deploy:
+
+1. **Git integration (auto-deploy).** Import the GitHub repo into Vercel; pushes to `main` trigger a production deployment automatically.
+2. **CLI.** Run `npx vercel --prod` from the repo (or `vercel link` first, then `vercel --prod`).
+
+**Gotcha — "Verified commits required".** If Vercel → Project Settings → Git → Deployment Protection → *Verified commits required* is enabled, Git-triggered production deployments are blocked for any unsigned commit (the deployment reports "Blocked — the commit signature couldn't be verified"). Either GPG-sign your commits or disable that setting. The CLI deploy path is not subject to the commit-signature check.
+
+### GitHub Pages preview (UI-only)
+
+The `.github/workflows/deploy.yml` "Manual GitHub Pages Preview" workflow ships only the static frontend (`dist/`). GitHub Pages cannot run the `api/openai.js` serverless function, so that preview has no working chat. Use Vercel for a working deployment.
 
 ## Embed in Wix
 
@@ -224,5 +240,4 @@ The app posts `{ type: 'not-a-guru:resize', height }` messages to its parent whe
 
 1. Add tests for the server proxy (`api/openai.js`), the onboarding/triage flow, and tool actions.
 2. Add React component and hook tests (the `useThreadRunner` effects are currently untested).
-3. Reinstall dependencies cleanly on a supported Node version and re-run the build before release.
-4. Set `OPENAI_API_KEY` and `OPENAI_MODEL` in the Vercel project before going live.
+3. Consider GPG-signing commits (or disabling "Verified commits required" on Vercel) so Git-triggered production deploys are not blocked.
